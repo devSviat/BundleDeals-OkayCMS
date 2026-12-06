@@ -1,0 +1,23 @@
+{
+  "Okay": "4.5.3",
+  "version": "1.0.0",
+  "moduleName": "Разом дешевше",
+  "vendor": {
+    "email": "devsviat@proton.me",
+    "site": "https://github.com/devSviat"
+  },
+  "modifications": {
+    "front": [
+      {
+        "file": "product.tpl",
+        "changes": [
+          {
+            "find": "fn_variants",
+            "closestFind": "details_boxed__item",
+            "appendAfter": "{bundle_deals_block product=$product}"
+          }
+        ]
+      }
+    ]
+  }
+}
