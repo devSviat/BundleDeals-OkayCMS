@@ -4,6 +4,7 @@ namespace Okay\Modules\Sviat\BundleDeals\Services;
 
 use Okay\Core\QueryFactory;
 use Okay\Modules\Sviat\BundleDeals\Entities\BundleCandidatesEntity;
+use Okay\Modules\Sviat\BundleDeals\Entities\BundleRulesEntity;
 
 /**
  * Збережені пропозиції основного товару з живим станом першого варіанта кандидата і правило,
@@ -30,7 +31,8 @@ final readonly class StoredCandidates
      * Один запит на сторінку товару.
      *
      * @return array<int, object> id кандидата → {id, exists, visible, stock: ?int, price: float,
-     *         variant_id: ?int, sku, percent, rule_id: ?int}, у порядку показу
+     *         variant_id: ?int, sku, percent, rule_id: ?int, universal: bool}, у порядку показу;
+     *         universal — пропозиція з правила, що не перевіряє сумісність
      */
     public function forMain(int $productId): array
     {
@@ -38,10 +40,11 @@ final readonly class StoredCandidates
         // LIMIT стоїть до відсіву в PHP (rejection). Нічого не губить, поки перерахунок зберігає
         // не більше PER_PRODUCT рядків на основний товар.
         $rows = $this->queryFactory->newSqlQuery()->setStatement(
-            'SELECT bc.candidate_product_id AS id, bc.rule_id, bc.percent,
+            'SELECT bc.candidate_product_id AS id, bc.rule_id, bc.percent, IFNULL(br.universal, 0) AS universal,
                     p.id AS product_exists, p.visible, v.id AS variant_id, v.sku, v.stock,
                     ' . sprintf(self::MAIN_CURRENCY_PRICE, 'v', 'c') . ' AS price
              FROM ' . BundleCandidatesEntity::getTable() . ' AS bc
+             LEFT JOIN ' . BundleRulesEntity::getTable() . ' AS br ON br.id = bc.rule_id
              LEFT JOIN __products AS p ON p.id = bc.candidate_product_id
              LEFT JOIN __variants AS v ON v.id = (
                  SELECT fv.id FROM __variants AS fv
@@ -66,6 +69,7 @@ final readonly class StoredCandidates
                 'sku' => (string) $row->sku,
                 'percent' => (int) $row->percent,
                 'rule_id' => $row->rule_id === null ? null : (int) $row->rule_id,
+                'universal' => (bool) (int) $row->universal,
             ];
         }
 

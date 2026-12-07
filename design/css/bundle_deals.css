@@ -16,11 +16,11 @@
 .sviat_bundle__list {
   list-style: none;
 }
-.details_boxed__item .sviat_bundle__list {
+.sviat_bundle .sviat_bundle__list {
   margin: 0;
   padding: 0;
 }
-.details_boxed__item .sviat_bundle__list .sviat_bundle__item {
+.sviat_bundle .sviat_bundle__list .sviat_bundle__item {
   margin: 0;
 }
 .sviat_bundle__item {
@@ -140,6 +140,20 @@ a.sviat_bundle__name:focus-visible {
   color: #6b6e73;
   overflow-wrap: anywhere;
 }
+/* Номер у кінці назви ховається під обрізанням до 2 рядків, тож показуємо його окремо. Підпис лише там, де номер з ним стає в один рядок; на вужчому лишається тільки для читалок екрана. */
+.sviat_bundle__info {
+  container-type: inline-size;
+}
+@container (max-width: 199px) {
+  .sviat_bundle__sku_label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
 .sviat_bundle__tag {
   display: none;
   font-size: 12px;
@@ -222,6 +236,7 @@ a.sviat_bundle__name:focus-visible {
   line-height: 1.3;
   color: #c81e2d;
   background-color: rgba(200, 30, 45, 0.1);
+  border-radius: var(--sviat-bundle-badge-radius, 6px);
 }
 .sviat_bundle__actions {
   display: flex;
@@ -269,4 +284,91 @@ a.product-page__button.sviat_bundle__button--cart:hover,
 a.product-page__button.sviat_bundle__button--cart:focus {
   color: var(--sviat-bundle-button-text, var(--okay-button-text, #fff));
   text-decoration: none;
+}
+
+/* Десктоп: товари рядом карток між «+», підсумок праворуч. Блок стоїть на всю ширину під фото й колонкою купівлі, тож не подовжує її. */
+@media only screen and (min-width: 992px) {
+  .sviat_bundle__body {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .sviat_bundle .sviat_bundle__list {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: stretch;
+    gap: 28px;
+    min-width: 0;
+  }
+  .sviat_bundle .sviat_bundle__list .sviat_bundle__item {
+    position: relative;
+    display: grid;
+    flex: 1 1 0;
+    grid-template-columns: 22px 64px 1fr;
+    grid-template-areas:
+      "check image prices"
+      "info info info";
+    align-items: start;
+    gap: 8px 10px;
+    min-width: 0;
+    max-width: 300px;
+    padding: 12px;
+    border: 1px solid #e9eaed;
+    border-radius: 12px;
+  }
+  .sviat_bundle__item + .sviat_bundle__item::before {
+    content: "+";
+    position: absolute;
+    left: -21px;
+    top: 50%;
+    width: 14px;
+    margin-top: -12px;
+    font-size: 20px;
+    line-height: 24px;
+    text-align: center;
+    color: #9a9da3;
+  }
+  .sviat_bundle__check {
+    grid-area: check;
+    margin-top: 21px;
+  }
+  .sviat_bundle__image {
+    grid-area: image;
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .sviat_bundle__image img {
+    max-width: 64px;
+    max-height: 64px;
+  }
+  .sviat_bundle__prices {
+    grid-area: prices;
+    align-self: center;
+  }
+  .sviat_bundle__info {
+    grid-area: info;
+  }
+  .sviat_bundle__footer {
+    flex: 0 0 230px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    margin-top: 0;
+    padding: 16px;
+    border-top: none;
+    border-radius: 12px;
+    background-color: #f4f5f7;
+  }
+  .sviat_bundle__total {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sviat_bundle__total_price {
+    font-size: 24px;
+  }
+  .product-page__button.sviat_bundle__button {
+    width: 100%;
+    min-width: 0;
+  }
 }

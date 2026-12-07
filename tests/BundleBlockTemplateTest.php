@@ -72,6 +72,20 @@ class BundleBlockTemplateTest extends TestCase
         $this->assertStringContainsString('{$offer->variant->sku|escape}', $template);
     }
 
+    /** У колонці купівлі блок із чотирма товарами робив її на ~600 px вищою за фото. */
+    public function testBlockIsOwnSectionBeforeProductTabs(): void
+    {
+        $module = json_decode((string) file_get_contents(dirname(self::TEMPLATE, 3) . '/Init/module.json'), true, flags: JSON_THROW_ON_ERROR);
+        $change = $module['modifications']['front'][0]['changes'][0];
+
+        $this->assertSame('product.tpl', $module['modifications']['front'][0]['file']);
+        $this->assertSame('fn_products_tab', $change['find']);
+        $this->assertSame('{bundle_deals_block product=$product}', $change['appendBefore']);
+        $this->assertArrayNotHasKey('closestFind', $change);
+        $this->assertStringStartsWith('<div class="block sviat_bundle_section">', ltrim(preg_replace('/^\{\*.*?\*\}/s', '', $this->template())));
+        $this->assertStringNotContainsString('details_boxed__item', $this->template());
+    }
+
     /** Економія в гривнях замість відсотка: «−10 %» від 33 ₴ виглядає більшим, ніж є. */
     public function testSavingInMoneyInsteadOfPercent(): void
     {

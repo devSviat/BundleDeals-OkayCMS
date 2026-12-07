@@ -1,6 +1,6 @@
 {
   "Okay": "4.5.3",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "moduleName": "Разом дешевше",
   "vendor": {
     "email": "devsviat@proton.me",
@@ -12,9 +12,8 @@
         "file": "product.tpl",
         "changes": [
           {
-            "find": "fn_variants",
-            "closestFind": "details_boxed__item",
-            "appendAfter": "{bundle_deals_block product=$product}"
+            "find": "fn_products_tab",
+            "appendBefore": "{bundle_deals_block product=$product}"
           }
         ]
       }

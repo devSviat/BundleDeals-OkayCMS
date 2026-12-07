@@ -61,7 +61,7 @@ class BundleBlockPromoGateTest extends TestCase
         $query->method('bindValue')->willReturnSelf();
         $query->method('results')->willReturn([
             (object) [
-                'id' => self::CANDIDATE, 'rule_id' => null, 'percent' => 10, 'product_exists' => self::CANDIDATE, 'visible' => '1',
+                'id' => self::CANDIDATE, 'rule_id' => null, 'percent' => 10, 'universal' => '0', 'product_exists' => self::CANDIDATE, 'visible' => '1',
                 'variant_id' => 50, 'sku' => '', 'stock' => null, 'price' => '80.00',
             ],
         ]);

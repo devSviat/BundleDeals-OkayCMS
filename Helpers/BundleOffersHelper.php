@@ -26,8 +26,9 @@ class BundleOffersHelper
      * таблиця кандидатів може пам'ятати товари, які відтоді сховали, видалили чи розпродали.
      *
      * Кожна пропозиція — товар з ProductsHelper::getList з полями bundle_percent, bundle_price
-     * (ціна першого варіанта зі знижкою набору) і bundle_main_variant_ids: варіанти основного
-     * через кому, з якими кошик дасть цю ціну, або null, коли підходить будь-який.
+     * (ціна першого варіанта зі знижкою набору), bundle_universal (з правила, що не перевіряє
+     * сумісність) і bundle_main_variant_ids: варіанти основного через кому, з якими кошик дасть
+     * цю ціну, або null, коли підходить будь-який.
      *
      * $ignoreDisabled — для перевірки в адмінці: показати, що побачать покупці, ще до ввімкнення модуля.
      *
@@ -48,14 +49,14 @@ class BundleOffersHelper
         if ($candidates === []) {
             return ExtenderFacade::execute(__METHOD__, $result, func_get_args());
         }
-        $percents = array_map(static fn(array $row): int => $row['percent'], $candidates);
 
         // Які товари в акції Promo, щоразу питаємо наживо: область дії акції змінюється й без скидання
         // тегів кешу (зв'язки товару з категоріями пишуться повз сутність), а кошик поруч з акцією
         // знижки набору не дасть. Без кешу блок довший на 1,9 мс p50 (замір 06.12.2026).
         foreach ($this->loadOffers($candidates, $this->settings->showLimit(), $mainPrices) as $offer) {
-            $percent = $percents[(int) $offer->id];
+            $percent = $candidates[(int) $offer->id]['percent'];
             $offer->bundle_percent = $percent;
+            $offer->bundle_universal = $candidates[(int) $offer->id]['universal'];
             $offer->bundle_price = $this->bundlePrice->offerPrice((float) $offer->variant->price, $percent);
             $result['offers'][] = $offer;
         }
@@ -97,7 +98,7 @@ class BundleOffersHelper
      * (SQL, імпорт) там не видно до кінця строку, а кошик рахує від живої. Інший перший варіант, ніж
      * наживо, — список застарів; таку пропозицію не показуємо.
      *
-     * @param array<int, array{percent: int, variant: int, price: string}> $candidates у порядку позиції
+     * @param array<int, array{percent: int, variant: int, price: string, universal: bool}> $candidates у порядку позиції
      * @param ?array<int, float> $mainPrices
      * @return object[] з bundle_main_variant_ids
      */
@@ -183,7 +184,7 @@ class BundleOffersHelper
      * showLimit: частину ще відкине фільтр акцій Promo.
      *
      * @param ?array<int, float> $mainPrices ціни варіантів основного для «лише дешевші»; null — налаштування вимкнене
-     * @return array<int, array{percent: int, variant: int, price: string}> id кандидата → дані, у порядку позиції
+     * @return array<int, array{percent: int, variant: int, price: string, universal: bool}> id кандидата → дані, у порядку позиції
      */
     private function liveCandidates(int $productId, ?array $mainPrices): array
     {
@@ -191,7 +192,7 @@ class BundleOffersHelper
         $candidates = [];
         foreach ($this->storedCandidates->forMain($productId) as $id => $row) {
             if (StoredCandidates::rejection($row, $ceiling) === null) {
-                $candidates[$id] = ['percent' => $row->percent, 'variant' => (int) $row->variant_id, 'price' => (string) $row->price];
+                $candidates[$id] = ['percent' => $row->percent, 'variant' => (int) $row->variant_id, 'price' => (string) $row->price, 'universal' => $row->universal];
             }
         }
 

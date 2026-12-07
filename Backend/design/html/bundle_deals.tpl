@@ -100,7 +100,7 @@
 
 {if $bd_tab == 'settings'}
     <div class="bd-grid">
-        <form method="post" action="{$bd_base|escape}&tab=settings" class="bd-form">
+        <form method="post" action="{$bd_base|escape}&tab=settings" class="bd-form fn_fast_button">
             <input type="hidden" name="session_id" value="{$smarty.session.id}">
             <input type="hidden" name="bd_action" value="save_settings">
 
@@ -336,7 +336,7 @@
                     </div>
                 </div>
             {else}
-                <form method="post" action="{$bd_base|escape}&tab=rules" class="bd-form">
+                <form method="post" action="{$bd_base|escape}&tab=rules" class="bd-form fn_fast_button">
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
                     <input type="hidden" name="bd_action" value="save_rule">
                     <input type="hidden" name="id" value="{$bd_edit->id|escape}">
@@ -487,7 +487,7 @@
                 <input type="hidden" name="bd_action" value="rule_toggle">
                 <input type="hidden" name="toggle_rule" value="">
             </form>
-            <form method="post" action="{$bd_base|escape}&tab=rules" class="fn_form_list bd-rules">
+            <form method="post" action="{$bd_base|escape}&tab=rules" class="fn_form_list fn_fast_button bd-rules">
                 <input type="hidden" name="session_id" value="{$smarty.session.id}">
                 <input type="hidden" name="bd_action" value="rules_list">
                 <p class="bd-help">{$btr->sviat_bundle_rules_order_hint|escape}</p>
