@@ -13,7 +13,7 @@ $lang['sviat_bundle_tab_settings'] = 'Settings';
 $lang['sviat_bundle_tab_rules'] = 'Rules';
 $lang['sviat_bundle_tab_check'] = 'Check a product';
 
-$lang['sviat_bundle_warn_disabled'] = 'The module is off. Shoppers do not see the block and get no discount in the cart.';
+$lang['sviat_bundle_warn_disabled'] = '«Bundle deals» is hidden on the site: shoppers do not see the block and get no discount in the cart.';
 $lang['sviat_bundle_warn_disabled_action'] = 'Turn on in settings';
 $lang['sviat_bundle_warn_no_model'] = 'No compatibility property selected. Without it the module offers nothing.';
 $lang['sviat_bundle_warn_model_deleted'] = 'The chosen compatibility property was deleted from the catalogue. Without it the module offers nothing.';

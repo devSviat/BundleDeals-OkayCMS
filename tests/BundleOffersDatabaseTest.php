@@ -335,6 +335,43 @@ class BundleOffersDatabaseTest extends TestCase
         $this->assertSame(50.0, $cheapest->bundle_price);
     }
 
+    /** Блок обіцяє сумісність лише коли кожна пропозиція з правила, що її перевіряє. */
+    public function testOfferFromUniversalRuleIsMarked(): void
+    {
+        $universal = $this->storedRule(true);
+        $compatible = $this->storedRule(false);
+        $this->pdo->perform(
+            "UPDATE {$this->prefix}sviat__bundle_candidates SET rule_id = :rule WHERE product_id = :p AND candidate_product_id = :c",
+            ['rule' => $universal, 'p' => self::MAIN, 'c' => self::CHEAP]
+        );
+        $this->pdo->perform(
+            "UPDATE {$this->prefix}sviat__bundle_candidates SET rule_id = :rule WHERE product_id = :p AND candidate_product_id = :c",
+            ['rule' => $compatible, 'p' => self::MAIN, 'c' => self::PRICIER]
+        );
+
+        $universalById = [];
+        foreach ($this->helper()->forProduct($this->main())['offers'] as $offer) {
+            $universalById[(int) $offer->id] = $offer->bundle_universal;
+        }
+
+        $this->assertSame(
+            [self::CHEAP => true, self::PRICIER => false, self::UNLIMITED => false, self::CHEAPEST => false],
+            $universalById,
+            'автопідбір (rule_id NULL) і звичайне правило перевіряють сумісність'
+        );
+    }
+
+    private function storedRule(bool $universal): int
+    {
+        $this->pdo->perform(
+            "INSERT INTO {$this->prefix}sviat__bundle_rules (name, main_category_ids, main_brand_ids, main_kind_value_ids, offer_kind_value_ids, percent, universal, enabled, position)
+             VALUES ('bundle-test', '[]', '[]', '[]', '[]', 10, :universal, 1, 0)",
+            ['universal' => (int) $universal]
+        );
+
+        return (int) $this->pdo->lastInsertId();
+    }
+
     public function testPromoCandidateSkipped(): void
     {
         $real = ServiceLocator::getInstance()->getService(ProductsHelper::class);

@@ -13,7 +13,7 @@ $lang['sviat_bundle_tab_settings'] = 'Налаштування';
 $lang['sviat_bundle_tab_rules'] = 'Правила';
 $lang['sviat_bundle_tab_check'] = 'Перевірити товар';
 
-$lang['sviat_bundle_warn_disabled'] = 'Модуль вимкнено. Покупці не бачать блоку, знижки в кошику немає.';
+$lang['sviat_bundle_warn_disabled'] = '«Разом дешевше» не показується на сайті: покупці не бачать блоку, знижки в кошику немає.';
 $lang['sviat_bundle_warn_disabled_action'] = 'Увімкнути в налаштуваннях';
 $lang['sviat_bundle_warn_no_model'] = 'Не вибрано властивість сумісності. Без неї модуль нічого не пропонує.';
 $lang['sviat_bundle_warn_model_deleted'] = 'Вибрану властивість сумісності видалено з каталогу. Без неї модуль нічого не пропонує.';

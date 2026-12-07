@@ -47,7 +47,9 @@ class BundleDealsBlockPlugin extends Func
         $showLimit = $this->offersHelper->showLimit();
         $selection = self::initialSelection($product, $bundle['offers'], $cartIds, $showLimit);
         $hasDiscount = false;
+        $compatibleOnly = true;
         foreach ($bundle['offers'] as $offer) {
+            $compatibleOnly = $compatibleOnly && empty($offer->bundle_universal);
             $offer->bundle_off = !isset($selection['shown'][(int) $offer->id]);
             $hasDiscount = $hasDiscount || (float) $offer->bundle_price < (float) $offer->variant->price;
             $offer->bundle_saving_shown = $this->shownPrice->differs((float) $offer->variant->price, (float) $offer->bundle_price);
@@ -57,6 +59,7 @@ class BundleDealsBlockPlugin extends Func
             'sviat_bundle_product' => $product,
             'sviat_bundle_offers' => $bundle['offers'],
             'sviat_bundle_has_discount' => $hasDiscount,
+            'sviat_bundle_compatible_only' => $compatibleOnly,
             'sviat_bundle_checked' => $selection['checked'],
             'sviat_bundle_total' => $selection['total'],
             'sviat_bundle_total_before' => $selection['before'],

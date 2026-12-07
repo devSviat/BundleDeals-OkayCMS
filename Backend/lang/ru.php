@@ -13,7 +13,7 @@ $lang['sviat_bundle_tab_settings'] = 'Настройки';
 $lang['sviat_bundle_tab_rules'] = 'Правила';
 $lang['sviat_bundle_tab_check'] = 'Проверить товар';
 
-$lang['sviat_bundle_warn_disabled'] = 'Модуль выключен. Покупатели не видят блок, скидки в корзине нет.';
+$lang['sviat_bundle_warn_disabled'] = '«Вместе дешевле» не показывается на сайте: покупатели не видят блок, скидки в корзине нет.';
 $lang['sviat_bundle_warn_disabled_action'] = 'Включить в настройках';
 $lang['sviat_bundle_warn_no_model'] = 'Не выбрано свойство совместимости. Без него модуль ничего не предлагает.';
 $lang['sviat_bundle_warn_model_deleted'] = 'Выбранное свойство совместимости удалено из каталога. Без него модуль ничего не предлагает.';
