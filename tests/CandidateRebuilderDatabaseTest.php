@@ -220,7 +220,12 @@ class CandidateRebuilderDatabaseTest extends TestCase
     public function testFullRebuildWritesInOneTransaction(): void
     {
         $this->rule(['main_kind_value_ids' => [$this->values['seal']]], 'filter', 15);
-        $this->assertGreaterThan(500, (int) $this->pdo->fetchValue("SELECT COUNT(*) FROM {$this->prefix}products WHERE visible = 1"), 'каталог стенду більший за одну порцію');
+        $chunk = (int) new \ReflectionClassConstant(CatalogSnapshot::class, 'CHUNK')->getValue();
+        $visible = (int) $this->pdo->fetchValue("SELECT COUNT(*) FROM {$this->prefix}products WHERE visible = 1");
+        // На каталозі в одну порцію тест пройшов би й з комітом на кожну порцію.
+        if ($visible <= $chunk) {
+            $this->markTestSkipped("каталог стенду ($visible товарів) вміщається в одну порцію по $chunk, кілька порцій не перевірити");
+        }
 
         $real = $this->pdo;
         $savepoints = 0;
