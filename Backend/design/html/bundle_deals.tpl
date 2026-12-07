@@ -1,6 +1,7 @@
 {$meta_title = $btr->sviat_bundle_title scope=global}
 {* Адмінка без autoescape: кожна змінна виводиться з |escape (AdminTemplateTest). *}
 {$bd_base = 'index.php?controller=Sviat.BundleDeals.BundleDealsAdmin'}
+{function name='bd_tip' text='' pos='bottom-left'}<i class="fn_tooltips fn_tip_wide hint-{$pos|escape}-t-white-s-small-mobile hint-anim bd-tip" data-hint="{$text|escape}" tabindex="0" role="img" aria-label="{$text|escape}">{include file='svg_icon.tpl' svgId='icon_tooltips'}</i>{/function}
 
 <div class="main_header">
     <div class="main_header__item">
@@ -114,11 +115,11 @@
                             <span class="switch-handle"></span>
                         </label>
                         <label for="bd_enabled" class="bd-toggle__text">{$btr->sviat_bundle_enabled|escape}</label>
+                        {call name='bd_tip' text=$btr->sviat_bundle_enabled_hint pos='bottom-left'}
                     </div>
-                    <p class="bd-help">{$btr->sviat_bundle_enabled_hint|escape}</p>
                 </div>
                 <div class="bd-field">
-                    <label class="heading_label" for="bd_model_feature">{$btr->sviat_bundle_model_feature|escape}</label>
+                    <label class="heading_label" for="bd_model_feature">{$btr->sviat_bundle_model_feature|escape} {call name='bd_tip' text=$btr->sviat_bundle_model_feature_tip pos='bottom-left'}</label>
                     <select id="bd_model_feature" name="model_feature_id" class="selectpicker form-control" data-live-search="true" aria-describedby="bd_model_feature_hint">
                         <option value="0">{$btr->sviat_bundle_not_selected|escape}</option>
                         {foreach $bd_options.features as $feature_id => $feature_name}
@@ -128,7 +129,7 @@
                     <p class="bd-help" id="bd_model_feature_hint">{$btr->sviat_bundle_model_feature_hint|escape}</p>
                 </div>
                 <div class="bd-field">
-                    <label class="heading_label" for="bd_kind_feature">{$btr->sviat_bundle_kind_feature|escape}</label>
+                    <label class="heading_label" for="bd_kind_feature">{$btr->sviat_bundle_kind_feature|escape} {call name='bd_tip' text=$btr->sviat_bundle_kind_feature_tip pos='bottom-left'}</label>
                     <select id="bd_kind_feature" name="kind_feature_id" class="selectpicker form-control" data-live-search="true" aria-describedby="bd_kind_feature_hint">
                         <option value="0">{$btr->sviat_bundle_not_selected|escape}</option>
                         {foreach $bd_options.features as $feature_id => $feature_name}
@@ -150,7 +151,6 @@
                         </label>
                         <label for="bd_cheaper_only" class="bd-toggle__text">{$btr->sviat_bundle_cheaper_only|escape}</label>
                     </div>
-                    <p class="bd-help">{$btr->sviat_bundle_cheaper_only_hint|escape}</p>
                 </div>
                 <div class="bd-field">
                     <label class="heading_label" for="bd_show_limit">{$btr->sviat_bundle_show_limit|escape}</label>
@@ -172,6 +172,7 @@
                             <span class="switch-handle"></span>
                         </label>
                         <label for="bd_auto_enabled" class="bd-toggle__text">{$btr->sviat_bundle_auto_enabled|escape}</label>
+                        {call name='bd_tip' text=$btr->sviat_bundle_auto_enabled_tip pos='bottom-left'}
                     </div>
                     <p class="bd-help">{$btr->sviat_bundle_auto_enabled_hint|escape}</p>
                 </div>
@@ -241,13 +242,13 @@
                             <span>{$btr->sviat_bundle_rebuild_now|escape}</span>
                         </button>
                     </form>
-                    <p class="bd-help">{$btr->sviat_bundle_rebuild_hint|escape}</p>
+                    <p class="bd-help">{$btr->sviat_bundle_rebuild_hint|escape} {call name='bd_tip' text=$btr->sviat_bundle_rebuild_tip pos='bottom-right'}</p>
                 {/if}
             </section>
         </aside>
     </div>
     <section class="boxed bd-card bd-report">
-        <h2 class="bd-card__title">{$btr->sviat_bundle_section_report|escape}</h2>
+        <h2 class="bd-card__title">{$btr->sviat_bundle_section_report|escape} {call name='bd_tip' text=$btr->sviat_bundle_report_note pos='bottom-right'}</h2>
         {if $bd_report.periods[90]->orders}
             <div class="bd-table-wrap">
                 <table class="bd-table">
@@ -280,7 +281,7 @@
                         <thead>
                             <tr>
                                 <th scope="col">{$btr->sviat_bundle_report_rule|escape}</th>
-                                <th scope="col" class="bd-num-cell"><span title="{$btr->sviat_bundle_report_rule_percent_hint|escape}">{$btr->sviat_bundle_report_rule_percent|escape}</span></th>
+                                <th scope="col" class="bd-num-cell">{$btr->sviat_bundle_report_rule_percent|escape} {call name='bd_tip' text=$btr->sviat_bundle_report_rule_percent_hint pos='bottom-right'}</th>
                                 <th scope="col" class="bd-num-cell">{$btr->sviat_bundle_report_orders|escape}</th>
                                 <th scope="col" class="bd-num-cell">{$btr->sviat_bundle_report_total|escape}</th>
                             </tr>
@@ -297,9 +298,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="bd-help">{$btr->sviat_bundle_report_rule_percent_hint|escape}</p>
             {/if}
-            <p class="bd-help">{$btr->sviat_bundle_report_note|escape}</p>
         {else}
             <p class="bd-empty">{$btr->sviat_bundle_report_empty|escape}</p>
         {/if}
@@ -348,8 +347,7 @@
                     </div>
 
                     <fieldset class="bd-fieldset">
-                        <legend class="bd-card__subtitle">{$btr->sviat_bundle_edit_main|escape}</legend>
-                        <p class="bd-help">{$btr->sviat_bundle_edit_main_hint|escape}</p>
+                        <legend class="bd-card__subtitle">{$btr->sviat_bundle_edit_main|escape} {call name='bd_tip' text=$btr->sviat_bundle_edit_main_hint pos='bottom-left'}</legend>
                         <div class="bd-row">
                             <div class="bd-field">
                                 <label class="heading_label" for="bd_rule_main_categories">{$btr->sviat_bundle_edit_main_categories|escape}</label>
@@ -392,7 +390,7 @@
                         <legend class="bd-card__subtitle">{$btr->sviat_bundle_edit_offer|escape}</legend>
                         <div class="bd-row">
                             <div class="bd-field bd-field--wide">
-                                <label class="heading_label" for="bd_rule_offer_kinds">{$btr->sviat_bundle_edit_offer_kinds|escape}</label>
+                                <label class="heading_label" for="bd_rule_offer_kinds">{$btr->sviat_bundle_edit_offer_kinds|escape} {call name='bd_tip' text=$btr->sviat_bundle_edit_offer_kinds_tip pos='bottom-left'}</label>
                                 <select id="bd_rule_offer_kinds" name="offer_kind_value_ids[]" multiple required class="selectpicker form-control" data-live-search="true" data-size="10" data-selected-text-format="count > 3" title="{$btr->sviat_bundle_edit_choose|escape}" aria-describedby="bd_rule_offer_kinds_hint">
                                     {foreach $bd_rule_kinds as $kind_id => $kind_name}
                                         <option value="{$kind_id|escape}" {if isset($bd_edit->offer_kind_value_ids[$kind_id])}selected{/if}>{$kind_name|escape}</option>
@@ -401,7 +399,7 @@
                                 <p class="bd-help" id="bd_rule_offer_kinds_hint">{$btr->sviat_bundle_edit_offer_kinds_hint|escape}</p>
                             </div>
                             <div class="bd-field">
-                                <label class="heading_label" for="bd_rule_percent">{$btr->sviat_bundle_edit_percent|escape}</label>
+                                <label class="heading_label" for="bd_rule_percent">{$btr->sviat_bundle_edit_percent|escape} {call name='bd_tip' text=$btr->sviat_bundle_edit_percent_tip pos='bottom-right'}</label>
                                 <div class="input-group bd-num">
                                     <input id="bd_rule_percent" class="form-control" type="number" name="percent" min="0" max="50" step="1" required value="{$bd_edit->percent|escape}" aria-describedby="bd_rule_percent_hint">
                                     <span class="input-group-addon">%</span>
@@ -417,6 +415,7 @@
                                     <span class="switch-handle"></span>
                                 </label>
                                 <label for="bd_rule_universal" class="bd-toggle__text">{$btr->sviat_bundle_edit_universal|escape}</label>
+                                {call name='bd_tip' text=$btr->sviat_bundle_edit_universal_tip pos='bottom-left'}
                             </div>
                             <p class="bd-help">{$btr->sviat_bundle_edit_universal_hint|escape}</p>
                         </div>
